@@ -10,7 +10,7 @@ Added comments to the code
 Added buzzer to the street light to let pedestrians know when the light is red so they can cross
 
 
-
+````
 
 int red = 10, yellow = 9, green = 8, button = 12, count = 0;
 boolean button_state;
