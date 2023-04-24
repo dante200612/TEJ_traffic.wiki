@@ -7,8 +7,9 @@ Figured out that the input wire for the button was on the wrong pin so the code 
 Added comments to the code
 
 
-Added buzzer to the street light to let pedestrians know when the light is red so they can cross
+Added a buzzer to the street light to let pedestrians know when the light is red so they can cross
 
+![image](https://user-images.githubusercontent.com/119539966/234017321-15300c6a-d71a-492f-8e25-c5306597475a.png)
 
 ````
 
