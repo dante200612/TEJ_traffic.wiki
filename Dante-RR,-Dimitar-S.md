@@ -94,7 +94,7 @@ void setup() {
   
   //turning the light to green and crosswalk signal to orange
   digitalWrite(green, HIGH);
-  setColor(254, 173, 92);
+  setColor(254, 15, 0);
 }
 
 void loop() {
@@ -129,7 +129,7 @@ void changeLights(){
 
   digitalWrite(red, LOW);
   digitalWrite(green, HIGH);
-  setColor(254, 173, 92);
+  setColor(254, 15, 0);
   count = 0;
   
 
