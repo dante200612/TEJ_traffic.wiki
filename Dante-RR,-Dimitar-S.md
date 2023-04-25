@@ -1,3 +1,5 @@
+04/24/2023
+----------------------------------------
 Created a traffic light system with Dimitar, everything was working, however, he isn't here today and the code was on his computer, trying to recreate it.
 
 changeLights() function is being called immediately without the button press.
