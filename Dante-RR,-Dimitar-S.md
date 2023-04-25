@@ -121,9 +121,9 @@ void changeLights(){
   //while loop to make it beep
   while(count<7){
     tone(5, 700, 500);
-    delay(500);
+    delay(600);
     tone(5, 800, 500);
-    delay(500);
+    delay(600);
     count+=1;
   }
 
