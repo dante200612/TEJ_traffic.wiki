@@ -73,6 +73,10 @@ Added an RGB LED for the crosswalk signal
 
 created a setColor() function for the RGB LED
 
+replaced the RGB LED with a new one because the red pin wasn't working
+
+changed the 220ohm resistors to 1k ohm resistors for the RGB LED to make it less bright
+
 ````
 
 int red = 10, yellow = 9, green = 8, button = 12, count = 0, RGBred = 2, RGBgreen = 3, RGBblue = 4;
