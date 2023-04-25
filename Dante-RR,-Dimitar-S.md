@@ -79,6 +79,11 @@ changed the 220ohm resistors to 1k ohm resistors for the RGB LED to make it less
 
 increased the delay for the buzzer
 
+![image](https://user-images.githubusercontent.com/119539966/234299441-26ed46cf-61f3-462c-bb36-dcda7923b585.png)
+![image](https://user-images.githubusercontent.com/119539966/234299503-a83d82c2-b320-4999-a2ee-01748d06a2b4.png)
+![image](https://user-images.githubusercontent.com/119539966/234299543-92ffbf3e-5efa-433b-8d1b-48455c274872.png)
+
+
 ````
 
 int red = 10, yellow = 9, green = 8, button = 12, count = 0, RGBred = 2, RGBgreen = 3, RGBblue = 4;
