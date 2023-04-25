@@ -77,6 +77,8 @@ replaced the RGB LED with a new one because the red pin wasn't working
 
 changed the 220ohm resistors to 1k ohm resistors for the RGB LED to make it less bright
 
+increased the delay for the buzzer
+
 ````
 
 int red = 10, yellow = 9, green = 8, button = 12, count = 0, RGBred = 2, RGBgreen = 3, RGBblue = 4;
