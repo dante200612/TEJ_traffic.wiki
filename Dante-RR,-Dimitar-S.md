@@ -79,6 +79,8 @@ changed the 220ohm resistors to 1k ohm resistors for the RGB LED to make it less
 
 increased the delay for the buzzer
 
+made RGB LED more orange on crosswalk light
+
 ![image](https://user-images.githubusercontent.com/119539966/234299441-26ed46cf-61f3-462c-bb36-dcda7923b585.png)
 ![image](https://user-images.githubusercontent.com/119539966/234299503-a83d82c2-b320-4999-a2ee-01748d06a2b4.png)
 ![image](https://user-images.githubusercontent.com/119539966/234299543-92ffbf3e-5efa-433b-8d1b-48455c274872.png)
@@ -147,3 +149,74 @@ void setColor(int redValue, int greenValue, int blueValue){
   analogWrite(RGBgreen, greenValue);
   analogWrite(RGBblue, blueValue);
 }
+````
+
+04/26/2023
+-----------------------------------------------
+Replaced broken red LED
+
+changed the sound to a lower pitch and changed the resistor to make it louder
+
+````
+int red = 10, yellow = 9, green = 8, button = 12, count = 0, RGBred = 2, RGBgreen = 3, RGBblue = 4;
+boolean button_state;
+
+void setup() {
+  //setting the LED pins to output and the button pin to input
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(RGBred, OUTPUT);
+  pinMode(RGBgreen, OUTPUT);
+  pinMode(RGBblue, OUTPUT);
+  pinMode(button, INPUT);
+  
+  //turning the light to green and crosswalk signal to orange
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+}
+
+void loop() {
+  //reading the state of the button
+  button_state = digitalRead(button);
+  //if button is pressed, run change lights function
+  if(button_state == HIGH){
+    changeLights();
+    //wait 5 seconds after the change lights function to allow cars to drive through
+    delay(5000);
+  }
+  
+}
+
+void changeLights(){
+  //turn the green light off and yellow light on
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(5000);
+
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  setColor(255,255,240);
+  //while loop to make it beep
+  while(count<8){
+    tone(5, 175, 500);
+    delay(600);
+    tone(5, 300, 500);
+    delay(600);
+    count+=1;
+  }
+
+  digitalWrite(red, LOW);
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+  count = 0;
+  
+
+}//changeLights() ends
+
+void setColor(int redValue, int greenValue, int blueValue){
+  analogWrite(RGBred, redValue);
+  analogWrite(RGBgreen, greenValue);
+  analogWrite(RGBblue, blueValue);
+}
+````
