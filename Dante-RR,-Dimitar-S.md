@@ -220,3 +220,12 @@ void setColor(int redValue, int greenValue, int blueValue){
   analogWrite(RGBblue, blueValue);
 }
 ````
+
+
+04/27/2023
+-----------------------------------
+Sex trafficking assembly
+
+04/28/2023
+-----------------------------------
+
