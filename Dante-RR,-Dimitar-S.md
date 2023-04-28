@@ -155,7 +155,7 @@ void setColor(int redValue, int greenValue, int blueValue){
 -----------------------------------------------
 Replaced broken red LED
 
-changed the sound to a lower pitch and changed the resistor to make it louder
+changed the sound to a lower pitch and lowered the resistance to make the buzzer louder
 
 ````
 int red = 10, yellow = 9, green = 8, button = 12, count = 0, RGBred = 2, RGBgreen = 3, RGBblue = 4;
@@ -224,7 +224,7 @@ void setColor(int redValue, int greenValue, int blueValue){
 
 04/27/2023
 -----------------------------------
-Sex trafficking assembly
+Human trafficking assembly
 
 04/28/2023
 -----------------------------------
