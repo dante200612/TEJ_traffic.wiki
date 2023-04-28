@@ -228,4 +228,111 @@ Human trafficking assembly
 
 04/28/2023
 -----------------------------------
+removed resistor from piezo buzzer
 
+changed buzzer noise to a click for 10ms
+
+created two functions for the buzzer noise(only uses one)
+
+added comments to the code
+
+````
+//declaring variables
+int red = 10, yellow = 9, green = 8, button = 12, count = 0, crosscount=0, RGBred = 2, RGBgreen = 3, RGBblue = 4, seconds;
+boolean button_state;
+
+void setup() {
+  //setting the LED pins to output and the button pin to input
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(RGBred, OUTPUT);
+  pinMode(RGBgreen, OUTPUT);
+  pinMode(RGBblue, OUTPUT);
+  pinMode(button, INPUT);
+  
+  //turning the light to green and crosswalk signal to orange
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+}
+
+void loop() {
+  //reading the state of the button
+  button_state = digitalRead(button);
+  //if button is pressed, run change lights function
+  if(button_state == HIGH){
+    changeLights();
+    //wait 5 seconds after the change lights function to allow cars to drive through
+    delay(5000);
+  }
+  
+} //loop() ends
+
+//creating changlights function to change the traffic lights
+void changeLights(){
+  //turn the green light off and yellow light on for 5 seconds
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(5000);
+
+ // turning the yellow light off and the red light on for 12 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  //changing the crosswalk color to white
+  setColor(255,255,255);
+  //running the crosswalk noise function
+  crosswalkNoise();
+// turning the red light off and the green light on until button is pressed
+  digitalWrite(red, LOW);
+  digitalWrite(green, HIGH);
+  //turning the crosswalk light orange
+  setColor(254, 15, 0);
+  //ressetting count
+  count = 0;
+  
+
+}//changeLights() ends
+
+//creating setColor function for the RGB LED
+void setColor(int redValue, int greenValue, int blueValue){
+  analogWrite(RGBred, redValue);
+  analogWrite(RGBgreen, greenValue);
+  analogWrite(RGBblue, blueValue);
+}//setColor() ends
+
+
+// creating a crosswalk noise function for when light turns red
+  void crosswalkNoise(){
+    seconds = 10;
+    crosscount = 0;
+    //beeps 12 times
+    while (crosscount <13){
+      tone(5, 600, seconds);
+      delay(1000);
+      crosscount+=1;
+    }
+
+  }//crosswalkNoise() ends
+    
+  /*
+   * fun exponential crosswalk noise, unused
+void crosswalkNoise(){
+  seconds = 1000;
+  //creating a loop to play the crosswalk noise exponentially faster
+  while(crosscount <4){
+  tone(5, 300, seconds);
+  delay(seconds*2);
+  crosscount+=1;
+    if(crosscount == 3){
+      seconds/=2;
+      crosscount = 0;
+      crossend+=1;
+     
+    }
+    if(crossend == 8){
+      crossend = 0;
+      break;
+    }
+    }
+  }*/
+````
