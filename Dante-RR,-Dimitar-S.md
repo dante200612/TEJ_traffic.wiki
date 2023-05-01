@@ -338,3 +338,110 @@ void crosswalkNoise(){
     }
   }*/
 ````
+05/01/2023
+--------------------------------
+created an advanced green function that flashes the green light for 10 seconds
+
+made the lights run automatically after 15 seconds of checking for the button press
+
+https://user-images.githubusercontent.com/119539966/235461799-f7f9085f-a050-46a2-ab5f-2f4f76340ecb.mp4
+
+
+````
+//declaring variables
+int red = 10, yellow = 9, green = 8, button = 12, count = 0, crosscount=0, RGBred = 2, RGBgreen = 3, RGBblue = 4, seconds, AG=0, light_count=0;
+boolean button_state;
+
+void setup() {
+  //setting the LED pins to output and the button pin to input
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(RGBred, OUTPUT);
+  pinMode(RGBgreen, OUTPUT);
+  pinMode(RGBblue, OUTPUT);
+  pinMode(button, INPUT);
+  
+  //turning the light to green and crosswalk signal to orange
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+}
+
+void loop() {
+  //resetting light count to zero
+  light_count=0;
+  //running advanced green function
+  advancedGreen();
+  //reading the state of the button
+  button_state = digitalRead(button);
+  //check if the button is pressed for 15 seconds
+  while(button_state != HIGH && light_count < 1500){
+    button_state = digitalRead(button);
+    delay(10);
+    light_count+=1;
+  }
+  //running change lights function
+  changeLights();
+  
+} //loop() ends
+
+//creating changlights function to change the traffic lights
+void changeLights(){
+  //turn the green light off and yellow light on for 5 seconds
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(5000);
+
+ // turning the yellow light off and the red light on for 12 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  //changing the crosswalk color to white
+  setColor(255,255,255);
+  //running the crosswalk noise function
+  crosswalkNoise();
+// turning the red light off and the green light on until button is pressed
+  digitalWrite(red, LOW);
+  digitalWrite(green, HIGH);
+  //turning the crosswalk light orange
+  setColor(254, 15, 0);
+  //ressetting count
+  count = 0;
+  
+
+}//changeLights() ends
+
+//creating setColor function for the RGB LED
+void setColor(int redValue, int greenValue, int blueValue){
+  analogWrite(RGBred, redValue);
+  analogWrite(RGBgreen, greenValue);
+  analogWrite(RGBblue, blueValue);
+}//setColor() ends
+
+
+// creating a crosswalk noise function for when light turns red
+  void crosswalkNoise(){
+    seconds = 10;
+    crosscount = 0;
+    //beeps 12 times
+    while (crosscount <13){
+      tone(5, 600, seconds);
+      delay(1000);
+      crosscount+=1;
+    }
+
+  }//crosswalkNoise() ends
+
+
+    // creating an advanced green function
+    void advancedGreen(){
+      //setting the advanced green count variable to 0
+      AG = 0;
+      while(AG < 10){
+      digitalWrite(green, LOW);
+      delay(400);
+      digitalWrite(green, HIGH);
+      delay(400);
+      AG+=1;
+      }
+    }
+````
