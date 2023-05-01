@@ -236,10 +236,7 @@ created two functions for the buzzer noise(only uses one)
 
 added comments to the code
 
-
-https://user-images.githubusercontent.com/119539966/235456172-0213159f-07c1-4482-8ebd-c26e79ed02e6.MOV
-
-
+https://user-images.githubusercontent.com/119539966/235456327-08bd23e3-9204-41c4-9528-8c53721eeb1d.MOV
 
 ````
 //declaring variables
