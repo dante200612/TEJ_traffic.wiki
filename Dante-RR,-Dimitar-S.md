@@ -236,6 +236,8 @@ created two functions for the buzzer noise(only uses one)
 
 added comments to the code
 
+![cleardot](https://user-images.githubusercontent.com/119539966/235455922-63492651-5f50-4665-a38c-4b06c30caa08.gif)
+
 ````
 //declaring variables
 int red = 10, yellow = 9, green = 8, button = 12, count = 0, crosscount=0, RGBred = 2, RGBgreen = 3, RGBblue = 4, seconds;
