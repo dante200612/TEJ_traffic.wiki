@@ -454,6 +454,9 @@ rearranged pins to make it more organized and to fit lcd screen
 added lcd screen that flashes a left arrow when advanced green flashes
 
 lcd screen is speaking an alien language
+![fdas](https://user-images.githubusercontent.com/119539966/235926656-3cea6282-32ff-4391-8ebd-0343d1048a94.jpg)
+![adsaff](https://user-images.githubusercontent.com/119539966/235926664-5f2ed01d-57ce-4bfd-8b2e-48d1b57353d7.jpg)
+![adsfa](https://user-images.githubusercontent.com/119539966/235926674-b94a738a-6772-4ed3-b496-2e19db0280bc.jpg)
 
 
 ````
