@@ -574,3 +574,190 @@ void setColor(int redValue, int greenValue, int blueValue){
     }
 
 ````
+
+05/03/2023
+--------------------------
+added a little man symbol when the crosswalk is safe to cross
+
+created custom characters for the crosswalk sequence
+
+added a countdown for the crosswalk with a visual input 
+
+added a little guy crossing with the countdown
+
+designed a new arrow(not implemented into code yet)
+
+````
+
+//including the lcd library
+#include <LiquidCrystal.h>
+
+//declaring variables
+int red = 12, yellow = 11, green = 10, button = 13, count = 0, crosscount=0, RGBred = 6, RGBgreen = 7, RGBblue = 8, seconds, AG=0, light_count=0, countdown=15;
+boolean button_state, walk = false;
+//initializing the liubrary with the right pins
+LiquidCrystal lcd(5, 4, 3, 2, 1, 0);
+
+//creating a custom character countdown thing
+byte fullSquare[] = {
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111
+};
+
+byte walkerOne[] = {
+  B01110,
+  B01110,
+  B01110,
+  B10100,
+  B01110,
+  B00101,
+  B01010,
+  B01010
+};
+byte walkerTwo[] = {
+  B01110,
+  B01110,
+  B01110,
+  B00101,
+  B01110,
+  B10100,
+  B01010,
+  B01010
+};
+
+void setup() {
+  //setting the LED pins to output and the button pin to input
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(RGBred, OUTPUT);
+  pinMode(RGBgreen, OUTPUT);
+  pinMode(RGBblue, OUTPUT);
+  pinMode(button, INPUT);
+  //setup # of columns and rows
+  lcd.begin(16, 2);
+  //creating custom characters for walk sequence
+  lcd.createChar(0, fullSquare); 
+  lcd.createChar(1, walkerOne);
+  lcd.createChar(2, walkerTwo);
+  
+  //turning the light to green and crosswalk signal to orange
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+}
+
+void loop() {
+  //resetting light count to zero
+  light_count=0;
+  //running advanced green function
+  advancedGreen();
+  //reading the state of the button
+  button_state = digitalRead(button);
+  //check if the button is pressed for 15 seconds
+  while(button_state != HIGH && light_count < 1500){
+    button_state = digitalRead(button);
+    delay(10);
+    light_count+=1;
+  }
+  //running change lights function
+  changeLights();
+  
+  lcd.setCursor(0,1);
+} //loop() ends
+
+//creating changlights function to change the traffic lights
+void changeLights(){
+  //turn the green light off and yellow light on for 5 seconds
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(5000);
+
+ // turning the yellow light off and the red light on for 12 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  //changing the crosswalk color to white
+  setColor(255,255,255);
+  //running the crosswalk noise function
+  crosswalkNoise();
+// turning the red light off and the green light on until button is pressed
+  digitalWrite(red, LOW);
+  digitalWrite(green, HIGH);
+  //turning the crosswalk light orange
+  setColor(254, 15, 0);
+  //ressetting count
+  count = 0;
+  
+
+}//changeLights() ends
+
+//creating setColor function for the RGB LED
+void setColor(int redValue, int greenValue, int blueValue){
+  analogWrite(RGBred, redValue);
+  analogWrite(RGBgreen, greenValue);
+  analogWrite(RGBblue, blueValue);
+}//setColor() ends
+
+
+// creating a crosswalk noise function for when light turns red
+  void crosswalkNoise(){
+    //declaring local variables
+    seconds = 10;
+    crosscount = 0;
+    countdown = 15;
+    //printing the walking symbol
+    lcd.setCursor(0,1);
+    //displaying the countdown for the crosswalk
+    for(int i=0; i<16; i++){
+    lcd.write((byte)0);
+    }
+    lcd.setCursor(15,0);
+    lcd.write((byte)1);
+    
+    //beeps 12 times
+    while (crosscount <16){
+      walk = !walk;
+      lcd.setCursor(countdown,1);
+      lcd.print(" ");
+      lcd.setCursor(countdown,0);
+      lcd.print(" ");
+      lcd.setCursor(countdown-1, 0);
+      if(walk == true){
+      lcd.write((byte)2);
+      }
+      if(walk == false){
+        lcd.write((byte)1);
+      }
+      
+      tone(9, 600, seconds);
+      delay(1000);
+      crosscount+=1;
+      countdown-=1;
+    }
+
+  }//crosswalkNoise() ends
+
+
+    // creating an advanced green function
+    void advancedGreen(){
+      //setting the advanced green count variable to 0
+      AG = 0;
+      //setting the lcd cursor to 0,0
+      lcd.setCursor(0,0);
+      while(AG < 10){
+      digitalWrite(green, LOW);
+      lcd.clear();
+      delay(550);
+      digitalWrite(green, HIGH);
+      lcd.print("<----");
+      delay(550);
+      AG+=1;
+      }
+      lcd.clear();
+    }
+````
