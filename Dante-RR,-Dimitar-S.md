@@ -587,6 +587,10 @@ added a little guy crossing with the countdown
 
 designed a new arrow(not implemented into code yet)
 
+![;lfsad;kj](https://user-images.githubusercontent.com/119539966/236231313-4a576bf5-e417-4014-b70c-131297394930.jpg)
+
+![adfassaedf](https://user-images.githubusercontent.com/119539966/236231326-adc3af28-c532-4310-bbc8-5e42d762ca36.jpg)
+
 ````
 
 //including the lcd library
@@ -761,3 +765,329 @@ void setColor(int redValue, int greenValue, int blueValue){
       lcd.clear();
     }
 ````
+
+05/04/2023
+------------------------
+created 6 new arrow bytes for the lcd screen
+
+changed the crosswalk while loop to a for loop
+
+https://user-images.githubusercontent.com/119539966/236232528-ff1e1f1b-1e55-4451-a1c5-281463841825.mov
+
+![asdfiohapoi](https://user-images.githubusercontent.com/119539966/236232856-b2a66df9-2746-47ee-b7de-16aac6dadecc.jpg)
+
+````
+//including the lcd library
+#include <LiquidCrystal.h>
+
+//declaring variables
+int red = 12, yellow = 11, green = 10, button = 13, count = 0, RGBred = 6, RGBgreen = 7, RGBblue = 8, seconds, AG=0, light_count=0, countdown=15, lineX=0, lineY=0;
+boolean button_state, walk = false;
+//initializing the liubrary with the right pins
+LiquidCrystal lcd(5, 4, 3, 2, 1, 0);
+
+//creating custom characters for the crosswlk and advanced green
+byte fullSquare[] = {
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111
+};
+
+byte walkerOne[] = {
+  B01110,
+  B01110,
+  B01110,
+  B10100,
+  B01110,
+  B00101,
+  B01010,
+  B01010
+
+};
+byte walkerTwo[] = {
+  B01110,
+  B01110,
+  B01110,
+  B00101,
+  B01110,
+  B10100,
+  B01010,
+  B01010
+};
+
+byte tipTop[] = {
+  B00000,
+  B00000,
+  B00000,
+  B00000,
+  B00000,
+  B00001,
+  B00011,
+  B00111
+};
+
+byte tipBottom[] = {
+  B00111,
+  B00011,
+  B00001,
+  B00000,
+  B00000,
+  B00000,
+  B00000,
+  B00000
+};
+
+byte secondtipTop[] = {
+  B00001,
+  B00011,
+  B00111,
+  B01111,
+  B11111,
+  B11111,
+  B11111,
+  B11111
+};
+
+byte secondtipBottom[] = {
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B01111,
+  B00111,
+  B00011,
+  B00001
+};
+
+byte lineTop[] = {
+  B00000,
+  B00000,
+  B00000,
+  B00000,
+  B11111,
+  B11111,
+  B11111,
+  B11111
+};
+
+byte lineBottom[] = {
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B00000,
+  B00000,
+  B00000,
+  B00000
+};
+
+byte linetopEnd[] = {
+  B00000,
+  B00000,
+  B00000,
+  B00000,
+  B11100,
+  B11100,
+  B11100,
+  B11100
+};
+
+byte linebottomEnd[] = {
+  B11100,
+  B11100,
+  B11100,
+  B11100,
+  B00000,
+  B00000,
+  B00000,
+  B00000
+};
+
+void setup() {
+  //setting the LED pins to output and the button pin to input
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(RGBred, OUTPUT);
+  pinMode(RGBgreen, OUTPUT);
+  pinMode(RGBblue, OUTPUT);
+  pinMode(button, INPUT);
+
+  
+  //creating custom characters for walk sequence
+  lcd.createChar(0, fullSquare); 
+  lcd.createChar(1, walkerOne);
+  lcd.createChar(2, walkerTwo);
+  lcd.createChar(3, tipTop);
+  lcd.createChar(4, tipBottom);
+  lcd.createChar(5, secondtipTop);
+  lcd.createChar(6, secondtipBottom);
+  lcd.createChar(7, lineTop);
+  lcd.createChar(8, lineBottom);
+  //setup # of columns and rows with lcd screen
+  lcd.begin(16, 2);
+  
+  //turning the light to green and crosswalk signal to orange
+  digitalWrite(green, HIGH);
+  setColor(254, 15, 0);
+}
+
+void loop() {
+  //resetting light count to zero
+  light_count=0;
+  
+  //running advanced green function
+  advancedGreen();
+  
+  //reading the state of the button
+  button_state = digitalRead(button);
+  
+  //check if the button is pressed for 15 seconds
+  while(button_state != HIGH && light_count < 1500){
+    button_state = digitalRead(button);
+    delay(10);
+    light_count+=1;
+  }
+  //running change lights function
+  changeLights();
+  
+  
+} //loop() ends
+
+//creating changlights function to change the traffic lights
+void changeLights(){
+  
+  //turn the green light off and yellow light on for 5 seconds
+  digitalWrite(green, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(5000);
+
+ // turning the yellow light off and the red light on for 12 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  
+  //changing the crosswalk color to white
+  setColor(255,255,255);
+  
+  //running the crosswalk noise function
+  crosswalkNoise();
+  
+// turning the red light off and the green light on until button is pressed
+  digitalWrite(red, LOW);
+  digitalWrite(green, HIGH);
+  //turning the crosswalk light orange
+  setColor(254, 15, 0);
+  //ressetting count
+  count = 0;
+  
+
+}//changeLights() ends
+
+//creating setColor function for the RGB LED
+void setColor(int redValue, int greenValue, int blueValue){
+  analogWrite(RGBred, redValue);
+  analogWrite(RGBgreen, greenValue);
+  analogWrite(RGBblue, blueValue);
+}//setColor() ends
+
+
+// creating a crosswalk noise function for when light turns red
+  void crosswalkNoise(){
+    //declaring local variables
+    seconds = 10;
+    
+    countdown = 15;
+    //printing the walking symbol
+    lcd.setCursor(0,1);
+    
+    //displaying the countdown for the crosswalk
+    //creating a for to display the ground the guy walks on
+    for(int i=0; i<16; i++){
+    lcd.write((byte)0);
+    }
+    
+    lcd.setCursor(15,0);
+    lcd.write((byte)1);
+    
+    //beeps 12 times
+    //displaying the walking guy and removing ground
+    for(int crosscount =0; crosscount <16; crosscount++){
+      //changing walk to the opposite of walk
+      walk = !walk;
+      lcd.setCursor(countdown,1);
+      lcd.print(" ");
+      lcd.setCursor(countdown,0);
+      lcd.print(" ");
+      lcd.setCursor(countdown-1, 0);
+      if(walk == true){
+      lcd.write((byte)2);
+      }
+      if(walk == false){
+        lcd.write((byte)1);
+      }
+      
+      tone(9, 600, seconds);
+      delay(1000);
+      
+      countdown-=1;
+    }
+
+  }//crosswalkNoise() ends
+
+
+    // creating an advanced green function
+    void advancedGreen(){
+      //setting the advanced green count variable to 0
+      AG = 0;
+      //setting the lcd cursor to 0,0
+      lcd.setCursor(0,0);
+      while(AG < 10){
+      digitalWrite(green, LOW);
+      lcd.clear();
+      delay(550);
+      digitalWrite(green, HIGH);
+      lcdArrow();
+      delay(550);
+      AG+=1;
+      }
+      lcd.clear();
+    }//advancedGreen() ends
+
+//creating a function for the advanced green arrow
+  void lcdArrow(){
+    lineX=5;
+    lineY=0;
+    lcd.setCursor(3,0);
+    lcd.write((byte)3);
+    lcd.setCursor(3,1);
+    lcd.write((byte)4);
+    lcd.setCursor(4,0);
+    lcd.write((byte)5);
+    lcd.setCursor(4,1);
+    lcd.write((byte)6);
+    
+    for(int x =0; x<7; x++){
+      lcd.setCursor(lineX,lineY);
+     
+      lcd.write((byte)7);  
+      lineX++;
+    }
+    lineX=5;
+    lineY=1;
+    for(int x =0; x<7; x++){
+      lcd.setCursor(lineX,lineY);
+     
+      lcd.write((byte)8);  
+      lineX++;
+    }
+    
+  }//lcdArrow() ends
+
+````
+
+
