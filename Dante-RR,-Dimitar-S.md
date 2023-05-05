@@ -1094,15 +1094,17 @@ void setColor(int redValue, int greenValue, int blueValue){
 05/05/2023
 --------------------------
 replaced the boxes underneath the crosswalker with a countdown from 15
+added a 11 second delay on the red light to allow time for leo and daniels advanced green
 
 ````
+
 //including the lcd library
 #include <LiquidCrystal.h>
 
 //declaring variables
 int red = 12, yellow = 11, green = 10, button = 13, count = 0, RGBred = 6, RGBgreen = 7, RGBblue = 8, seconds, AG=0, light_count=0, countdown=15, lineX=0, lineY=0;
 boolean button_state, walk = false;
-//initializing the library with the right pins
+//initializing the liubrary with the right pins
 LiquidCrystal lcd(5, 4, 3, 2, 1, 0);
 
 //creating custom characters for the crosswlk and advanced green
@@ -1280,7 +1282,7 @@ void changeLights(){
  // turning the yellow light off and the red light on for 12 seconds
   digitalWrite(yellow, LOW);
   digitalWrite(red, HIGH);
-  
+  delay(11000);
   //changing the crosswalk color to white
   setColor(255,255,255);
   
