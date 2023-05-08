@@ -1095,6 +1095,7 @@ void setColor(int redValue, int greenValue, int blueValue){
 --------------------------
 replaced the boxes underneath the crosswalker with a countdown from 15
 added a 11 second delay on the red light to allow time for leo and daniels advanced green
+made crosswalk light more orange
 
 ````
 
@@ -1246,7 +1247,7 @@ void setup() {
   
   //turning the light to green and crosswalk signal to orange
   digitalWrite(green, HIGH);
-  setColor(254, 15, 0);
+  setColor(255, 87, 51);
 }
 
 void loop() {
@@ -1293,7 +1294,7 @@ void changeLights(){
   digitalWrite(red, LOW);
   digitalWrite(green, HIGH);
   //turning the crosswalk light orange
-  setColor(254, 15, 0);
+  setColor(255, 87, 51);
   //ressetting count
   count = 0;
   
